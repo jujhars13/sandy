@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jujhars13/llm-sandboxes/assets"
-	"github.com/jujhars13/llm-sandboxes/internal/config"
+	"github.com/jujhars13/sandy/assets"
+	"github.com/jujhars13/sandy/internal/config"
 )
 
 // fakeDocker records docker calls and answers `container inspect` with status.

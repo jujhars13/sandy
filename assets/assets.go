@@ -12,7 +12,7 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
+	"github.com/jujhars13/sandy/internal/config"
 )
 
 // Names everything on the host shares (README → Naming).

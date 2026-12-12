@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jujhars13/llm-sandboxes/assets"
-	"github.com/jujhars13/llm-sandboxes/internal/config"
+	"github.com/jujhars13/sandy/assets"
+	"github.com/jujhars13/sandy/internal/config"
 )
 
 // NotCreated is the status of a proxy container that doesn't exist.

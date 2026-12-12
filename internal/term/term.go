@@ -10,7 +10,7 @@ import (
 
 	xterm "golang.org/x/term"
 
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
+	"github.com/jujhars13/sandy/internal/incusx"
 )
 
 // IsTerminal reports whether f is a terminal.

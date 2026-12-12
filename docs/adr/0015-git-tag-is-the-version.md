@@ -37,6 +37,6 @@
 
 - A binary's version always matches a tag on `main`, or it says it's a dev build (`dev`, or a `git describe` string).
 - Choosing the next version stays a deliberate human step.
-- Going to v2 requires changing the module path to `github.com/jujhars13/llm-sandboxes/v2` and every internal import first. `just release` refuses until that's done.
+- Going to v2 requires changing the module path to `github.com/jujhars13/sandy/v2` and every internal import first. `just release` refuses until that's done.
 - The Release workflow builds twice (a check build, then the release). It costs seconds.
 - Pre-release ordering between two release candidates (`rc.1` vs `rc.2`) isn't checked.

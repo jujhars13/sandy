@@ -1,4 +1,4 @@
-module github.com/jujhars13/llm-sandboxes/spikes/m0/incus-client
+module github.com/jujhars13/sandy/spikes/m0/incus-client
 
 go 1.27.4
 

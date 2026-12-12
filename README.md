@@ -1,4 +1,4 @@
-# Sandy llm-sandboxes
+# sandy
 
 <p align="center"><img src="docs/images/sandy.svg" alt="sandy, a squirrel peeking out of a locked box" width="128"></p>
 
@@ -132,7 +132,7 @@ The git tag is the version; nothing in the source holds one ([ADR 0015](docs/adr
 just release 0.2.0        # or 0.3.0-rc.1
 ```
 
-This refuses unless you're on a clean `main` that matches `origin/main`, the version is semver and newer than the last tag, and `just ci` passes. It then pushes an annotated `v0.2.0` tag. The Release workflow checks the tag is on `main` and that the binary reports the tag's version, then publishes linux amd64/arm64 tarballs with checksums, an SBOM and a build provenance attestation (`gh attestation verify <file> --repo jujhars13/llm-sandboxes`).
+This refuses unless you're on a clean `main` that matches `origin/main`, the version is semver and newer than the last tag, and `just ci` passes. It then pushes an annotated `v0.2.0` tag. The Release workflow checks the tag is on `main` and that the binary reports the tag's version, then publishes linux amd64/arm64 tarballs with checksums, an SBOM and a build provenance attestation (`gh attestation verify <file> --repo jujhars13/sandy`).
 
 One-off GitHub setup, so release tags can't be moved or deleted: **Settings → Rules → Rulesets → New tag ruleset**, target `refs/tags/v*`, enforcement **Active**, with **Restrict creations**, **Restrict updates** and **Restrict deletions** on, and yourself (the repository admin role) in the bypass list so `just release` can still create tags.
 

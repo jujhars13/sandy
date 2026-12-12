@@ -18,7 +18,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
+	"github.com/jujhars13/sandy/internal/config"
 )
 
 // Lookup runs a keyring lookup and returns the secret. Replaceable in tests.

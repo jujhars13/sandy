@@ -11,7 +11,7 @@ import (
 
 	"github.com/alecthomas/kong"
 
-	"github.com/jujhars13/llm-sandboxes/internal/sandbox"
+	"github.com/jujhars13/sandy/internal/sandbox"
 )
 
 func parse(t *testing.T, args ...string) (*kong.Context, *bytes.Buffer) {

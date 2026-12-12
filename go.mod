@@ -1,4 +1,4 @@
-module github.com/jujhars13/llm-sandboxes
+module github.com/jujhars13/sandy
 
 go 1.27.4
 

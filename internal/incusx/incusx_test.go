@@ -14,7 +14,7 @@ import (
 	incus "github.com/lxc/incus/v7/client"
 	"github.com/lxc/incus/v7/shared/api"
 
-	"github.com/jujhars13/llm-sandboxes/internal/incusx/fake"
+	"github.com/jujhars13/sandy/internal/incusx/fake"
 )
 
 func newTest(t *testing.T) (*Client, *fake.Server) {

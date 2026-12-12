@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jujhars13/llm-sandboxes/internal/env"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
+	"github.com/jujhars13/sandy/internal/env"
+	"github.com/jujhars13/sandy/internal/incusx"
 )
 
 // ProxySource returns what identifies a sandbox's lines in the shared proxy

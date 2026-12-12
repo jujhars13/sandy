@@ -11,7 +11,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/jujhars13/llm-sandboxes/assets"
+	"github.com/jujhars13/sandy/assets"
 )
 
 // LogOptions select proxy log lines.
