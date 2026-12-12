@@ -22,4 +22,4 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/jujhars13/llm-sandboxes
+        - github.com/jujhars13/sandy

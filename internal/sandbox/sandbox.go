@@ -17,9 +17,9 @@ import (
 
 	"github.com/lxc/incus/v7/shared/api"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
-	"github.com/jujhars13/llm-sandboxes/internal/env"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
+	"github.com/jujhars13/sandy/internal/config"
+	"github.com/jujhars13/sandy/internal/env"
+	"github.com/jujhars13/sandy/internal/incusx"
 )
 
 // The agent's uid and gid in every image (ADR 0012); matches the host user,

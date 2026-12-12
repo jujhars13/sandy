@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/jujhars13/llm-sandboxes/internal/env"
+	"github.com/jujhars13/sandy/internal/env"
 )
 
 var (

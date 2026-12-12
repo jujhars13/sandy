@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/jujhars13/llm-sandboxes/internal/env"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
+	"github.com/jujhars13/sandy/internal/env"
+	"github.com/jujhars13/sandy/internal/incusx"
 )
 
 // Down collects what can be collected from the sandbox into a log directory,

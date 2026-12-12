@@ -15,12 +15,12 @@ import (
 
 	"github.com/alecthomas/kong"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
-	"github.com/jujhars13/llm-sandboxes/internal/proxy"
-	"github.com/jujhars13/llm-sandboxes/internal/sandbox"
-	"github.com/jujhars13/llm-sandboxes/internal/secrets"
-	"github.com/jujhars13/llm-sandboxes/internal/term"
+	"github.com/jujhars13/sandy/internal/config"
+	"github.com/jujhars13/sandy/internal/incusx"
+	"github.com/jujhars13/sandy/internal/proxy"
+	"github.com/jujhars13/sandy/internal/sandbox"
+	"github.com/jujhars13/sandy/internal/secrets"
+	"github.com/jujhars13/sandy/internal/term"
 )
 
 // Whether a command needs the config. ls, shell and down work from Incus

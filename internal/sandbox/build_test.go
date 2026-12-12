@@ -12,8 +12,8 @@ import (
 	incus "github.com/lxc/incus/v7/client"
 	"github.com/lxc/incus/v7/shared/api"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
+	"github.com/jujhars13/sandy/internal/config"
+	"github.com/jujhars13/sandy/internal/incusx"
 )
 
 // guest fakes the commands a build runs; cloudInit is the exit code of

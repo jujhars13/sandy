@@ -1,7 +1,7 @@
 # sandy: run `just` to list recipes.
 
 bin := "bin/sandy"
-pkg := "github.com/jujhars13/llm-sandboxes/internal/version"
+pkg := "github.com/jujhars13/sandy/internal/version"
 # Same format as goreleaser's {{.Version}}: no leading v (e.g. 0.2.0, or 0.2.0-3-gabc1234-dirty)
 version := `git describe --tags --always --dirty 2>/dev/null | sed 's/^v//' | grep . || echo dev`
 commit := `git rev-parse --short HEAD 2>/dev/null || echo none`

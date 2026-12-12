@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
+	"github.com/jujhars13/sandy/internal/config"
 )
 
 func writeSecret(t *testing.T, name, value string, mode os.FileMode) string {

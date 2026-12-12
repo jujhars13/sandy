@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
-	"github.com/jujhars13/llm-sandboxes/internal/env"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
+	"github.com/jujhars13/sandy/internal/config"
+	"github.com/jujhars13/sandy/internal/env"
+	"github.com/jujhars13/sandy/internal/incusx"
 )
 
 // Image properties sandy sets on every build (ADR 0012), so `doctor` can

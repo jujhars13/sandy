@@ -10,7 +10,7 @@ import (
 
 	"github.com/alecthomas/kong"
 
-	"github.com/jujhars13/llm-sandboxes/assets"
+	"github.com/jujhars13/sandy/assets"
 )
 
 // ProxyCmd manages sandy-proxy. `up` starts it too, so these are for

@@ -8,7 +8,7 @@ import (
 
 	"github.com/alecthomas/kong"
 
-	"github.com/jujhars13/llm-sandboxes/internal/version"
+	"github.com/jujhars13/sandy/internal/version"
 )
 
 var errNotImplemented = errors.New("not implemented yet")

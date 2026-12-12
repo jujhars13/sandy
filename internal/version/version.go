@@ -3,7 +3,7 @@ package version
 
 import "fmt"
 
-// Set with -ldflags "-X github.com/jujhars13/llm-sandboxes/internal/version.Version=..." etc.
+// Set with -ldflags "-X github.com/jujhars13/sandy/internal/version.Version=..." etc.
 var (
 	Version = "dev"
 	Commit  = "none"

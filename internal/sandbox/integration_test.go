@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jujhars13/llm-sandboxes/internal/config"
-	"github.com/jujhars13/llm-sandboxes/internal/incusx"
-	"github.com/jujhars13/llm-sandboxes/internal/proxy"
+	"github.com/jujhars13/sandy/internal/config"
+	"github.com/jujhars13/sandy/internal/incusx"
+	"github.com/jujhars13/sandy/internal/proxy"
 )
 
 // TestIntegrationUpExecDown runs a sandbox through up → run → shell → down
