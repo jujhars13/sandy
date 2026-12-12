@@ -188,11 +188,69 @@ func TestUpCreatesStartsAndStamps(t *testing.T) {
 
 	// Second up is a no-op.
 	e.srv.Calls = nil
+	e.srv.Exec = func(_ string, req api.InstanceExecPost, _ *incus.InstanceExecArgs) int {
+		if req.Command[0] == "sh" {
+			t.Error("second up should not set the hostname again")
+		}
+		return 0
+	}
 	if err := e.m.Up(ctx, "proj1"); err != nil {
 		t.Fatal(err)
 	}
 	if slices.Contains(e.srv.Calls, "CreateInstance") || slices.Contains(e.srv.Calls, "UpdateInstanceState:start") {
 		t.Errorf("second up should not create or start: %v", e.srv.Calls)
+	}
+}
+
+func TestUpSetsHostnameAsRoot(t *testing.T) {
+	e := setup(t)
+	var got []api.InstanceExecPost
+	e.srv.Exec = func(_ string, req api.InstanceExecPost, _ *incus.InstanceExecArgs) int {
+		if req.Command[0] == "sh" { // not WaitReady's probe
+			got = append(got, req)
+		}
+		return 0
+	}
+	if err := e.m.Up(context.Background(), "proj1"); err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 {
+		t.Fatalf("execs = %d, want 1", len(got))
+	}
+	req := got[0]
+	if req.User != 0 || req.Group != 0 {
+		t.Errorf("user/group = %d/%d, want root", req.User, req.Group)
+	}
+	cmd := req.Command
+	if len(cmd) < 2 || cmd[0] != "sh" || cmd[len(cmd)-1] != "proj1" {
+		t.Errorf("command = %q, want sh ... proj1", cmd)
+	}
+	for _, c := range cmd[:len(cmd)-1] {
+		if strings.Contains(c, "proj1") {
+			t.Errorf("sandbox name spliced into the script: %q", c)
+		}
+	}
+	if _, ok := req.Environment["HTTPS_PROXY"]; ok {
+		t.Errorf("root exec got the proxy env: %v", req.Environment)
+	}
+}
+
+func TestUpFailsWhenHostnameFails(t *testing.T) {
+	e := setup(t)
+	e.srv.Exec = func(_ string, req api.InstanceExecPost, args *incus.InstanceExecArgs) int {
+		if req.Command[0] != "sh" {
+			return 0 // WaitReady's probe
+		}
+		_, _ = io.WriteString(args.Stderr, "hostname: not found")
+		return 127
+	}
+	err := e.m.Up(context.Background(), "proj1")
+	if err == nil || !strings.Contains(err.Error(), "set hostname: exited 127: hostname: not found") {
+		t.Fatalf("err = %v", err)
+	}
+	inst, _ := e.srv.Instance("proj1")
+	if inst.Config[incusx.KeyStarted] != "" {
+		t.Errorf("started stamped despite failure: %v", inst.Config)
 	}
 }
 

@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -238,6 +239,9 @@ func (m *Manager) Up(ctx context.Context, name string) error {
 	if err := m.Incus.WaitReady(ctx, name); err != nil {
 		return err
 	}
+	if err := m.setHostname(ctx, name); err != nil {
+		return err
+	}
 	if err := m.Incus.SetConfig(ctx, name, map[string]string{
 		incusx.KeyStarted: m.now().UTC().Format(time.RFC3339),
 	}); err != nil {
@@ -246,6 +250,40 @@ func (m *Manager) Up(ctx context.Context, name string) error {
 	m.logf("up: %s", name)
 	return nil
 }
+
+// setHostname makes the guest's hostname the sandbox name, so prompts and
+// logs say which sandbox they are from. Images disable cloud-init, which
+// would otherwise do this, so they keep the build VM's name. It runs on
+// every start; it's idempotent and cheap.
+func (m *Manager) setHostname(ctx context.Context, name string) error {
+	var out strings.Builder
+	code, err := m.Incus.Exec(ctx, name, incusx.ExecSpec{
+		Command: append(slices.Clone(hostnameCmd), name),
+		Env:     env.Base(true, ""),
+		Stdout:  &out,
+		Stderr:  &out,
+	})
+	if err != nil {
+		return fmt.Errorf("set hostname: %w", err)
+	}
+	if code != 0 {
+		return fmt.Errorf("set hostname: exited %d: %s", code, strings.TrimSpace(out.String()))
+	}
+	return nil
+}
+
+// hostnameCmd sets the hostname to its last argument: /etc/hostname, the
+// running kernel, and the 127.0.1.1 line in /etc/hosts so the name resolves
+// without DNS. The name is passed as $1, never spliced into the script;
+// sandbox names are validated as [a-z0-9-], so it is also safe in sed.
+var hostnameCmd = []string{"sh", "-ec", `n="$1"
+printf '%s\n' "$n" > /etc/hostname
+hostname "$n"
+if grep -q '^127\.0\.1\.1[[:space:]]' /etc/hosts; then
+	sed -i "s/^127\.0\.1\.1[[:space:]].*/127.0.1.1 $n/" /etc/hosts
+else
+	printf '127.0.1.1 %s\n' "$n" >> /etc/hosts
+fi`, "sh"}
 
 // ExecOptions control one agent exec.
 type ExecOptions struct {

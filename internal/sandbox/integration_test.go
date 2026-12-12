@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -55,7 +56,7 @@ network: {bridge: sandybr0, cidr: 10.88.0.0/24, proxy: 10.88.0.1:3128}
 images: {it: {base: images:ubuntu/26.04/cloud, cloud_init: images/it.yaml}}
 default_image: it
 allowlist: [api.anthropic.com]
-sizes: {tiny: {cpu: 1, memory: 1GiB, disk: 10GiB}}
+sizes: {tiny: {cpu: 1, memory: 1GiB, disk: 20GiB}} # images built from examples/config have a 20GiB root
 harnesses:
   probe: {cmd: [sh, -c, 'echo "uid=$(id -u) cwd=$PWD proxy=$HTTPS_PROXY foo=$FOO args=$*"; exit 3', probe]}
 `))
@@ -110,6 +111,17 @@ env: {FOO: bar}
 
 	if err := m.Up(ctx, name); err != nil {
 		t.Fatal(err)
+	}
+
+	// The guest's hostname is the sandbox name, and it resolves without DNS.
+	var host bytes.Buffer
+	if code, err := m.Exec(ctx, name, ExecOptions{
+		Command: []string{"sh", "-c", `hostname; cat /etc/hostname; getent hosts "$(hostname)"`},
+		Stdout:  &host,
+	}); err != nil || code != 0 {
+		t.Errorf("hostname: code=%d err=%v out=%q", code, err, host.String())
+	} else if got, want := strings.Fields(host.String()), []string{name, name, "127.0.1.1", name}; !slices.Equal(got, want) {
+		t.Errorf("hostname: got %q, want %q", got, want)
 	}
 
 	// run: the harness, as the agent, in /work, with proxy and sandbox env.
